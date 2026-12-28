@@ -1,0 +1,12 @@
+const a=require('assert'),G=require('./game');const p=G.fresh(0);
+a.equal(G.upgrade(p,'farm',0),'طوّر دار القيادة أولاً');
+a.equal(G.upgrade(p,'hq',0),'');a.equal(G.upgrade(p,'mine',0),'البنّاؤون مشغولون');
+G.settle(p,3600e3);a.equal(p.lv.hq,2);a.ok(p.res.every(r=>r<=G.cap(p)));
+a.equal(G.upgrade(p,'farm',3600e3),'');a.ok(G.upgrade(p,'__proto__',0));console.log('OK');
+const W=require('./war');const a1=W.tick(G.fresh(0),0),d1=W.tick(G.fresh(0),0);
+a1.u={0:100};d1.u={2:100};const r=W.battle(a1,d1,0);a.ok(r.win&&r.ld>r.la);a.equal(W.battle(a1,d1,1),'قاعدته محمية بدرع');console.log('WAR OK');
+const X=require('./extra');const p3=W.tick(G.fresh(0),0);p3.res=[9e3,9e3,9e3];a.equal(X.act(p3,{type:'officer',id:'saqr'}),'');a.ok(X.mods.atk(p3,false)>0);a.ok(X.act(p3,{type:'craft',id:'__proto__'}));console.log('EXTRA OK');
+const st={},pl={x:{medals:0,mail:[]},y:{medals:0,mail:[]}};
+const fdb={exec(){},prepare:q=>({get:n=>st[n]&&{data:st[n]},run:(n,d)=>st[n]=d,all:()=>Object.keys(st).map(name=>({name}))})};
+st.A=JSON.stringify({roles:{x:'leader'},war:{vs:'B',end:0,score:50},last:0});st.B=JSON.stringify({roles:{y:'leader'},war:{vs:'A',end:0,score:0},last:999});
+require('./ally')(fdb,n=>pl[n],()=>{}).finish();a.equal(pl.x.medals,10);a.equal(pl.y.medals,0);console.log('ALLY OK');
